@@ -1,43 +1,32 @@
-<p align="center"><img src="icon.png" width="128" alt="Bookbag Chat"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/bookbaghq/bookbag-chat-downloads/main/icon.png" width="124" alt="Bookbag Chat"></p>
 
-<h1 align="center">Bookbag Chat for Mac and Windows</h1>
+# Bookbag Chat for Mac and Windows
 
-<p align="center">Your Bookbag team chat in its own window: chat, activity, calendar, files and apps, with badges and notifications.</p>
+[Download Chat](https://bookbag.ai/download) · [Desktop guide](https://bookbag.ai/docs/chat) · [Open in the browser](https://chat.bookbag.ai)
 
-## Download
+Follow conversations, check activity and find shared files. Sign in through your browser and choose your organization in the left rail.
 
-**[Get the latest version](https://github.com/bookbaghq/bookbag-chat-downloads/releases/latest)**: pick your file under **Assets**.
+## Choose your installer
 
-| Your computer | File |
+Find the newest stable release for your platform in [GitHub Releases](https://github.com/bookbaghq/bookbag-chat-downloads/releases). Versions may differ while a platform is in review.
+
+| Computer | Look for |
 | --- | --- |
-| Mac with Apple silicon (M1, M2, M3, M4…) | `Bookbag-Chat-<version>-arm64.dmg` |
-| Mac with Intel | `Bookbag-Chat-<version>-x64.dmg` |
-| Windows (most PCs) | `Bookbag-Chat-Setup-<version>-x64.exe` |
-| Windows on Arm (Surface Pro X, Snapdragon laptops) | `Bookbag-Chat-Setup-<version>-arm64.exe` |
+| Mac with Apple silicon | arm64.dmg |
+| Mac with Intel | x64.dmg |
+| Windows on most PCs | x64.exe |
+| Windows on Arm | arm64.exe |
 
-Not sure which? On a Mac: Apple menu › **About This Mac**: "Chip Apple M…" is Apple silicon, "Processor Intel…" is Intel. On Windows: **Settings › System › About** › "System type": "x64-based" takes the x64 file, "ARM-based" the arm64 one.
+Windows builds and Mac releases through 0.1.2 are unsigned. Follow your IT policy and check the SHA-256 digest on the release before installation. Use the web app if software signing is required. On Mac open the disk image and drag Bookbag Chat to Applications. On Windows run the installer and follow the prompts.
 
-## Install on a Mac
+## Download from npm
 
-1. Open the `.dmg` and drag **Bookbag Chat** into **Applications**.
-2. Open Bookbag Chat from Applications.
-3. The first time, macOS says it can't check the app, because this early version is not signed by Apple yet. Click **Done**, then open **System Settings › Privacy & Security**, scroll down and click **Open Anyway** next to Bookbag Chat. (On macOS 14 or older: right-click the app › **Open** › **Open**.) You only do this once.
-4. Click **Sign in with your browser**, sign in to Bookbag, and allow the browser to open Bookbag Chat.
+With Node.js 20 or later, run the following in the directory where you want to save the installer.
 
-## Install on Windows
+```sh
+npx @tailor/bookbag-chat --download
+```
 
-1. Run `Bookbag-Chat-Setup-<version>-x64.exe` (or the arm64 one).
-2. Windows SmartScreen may say "Windows protected your PC", because this early version is not signed yet. Click **More info**, then **Run anyway**. You only do this once.
-3. The installer needs no administrator rights. It installs for you only, adds Start menu and desktop shortcuts, and can start Bookbag Chat when it finishes.
-4. Click **Sign in with your browser**, sign in to Bookbag, and allow the browser to open Bookbag Chat.
+The helper chooses the latest stable installer that matches the platform and processor reported by Node.js. It contacts GitHub, verifies size and SHA-256 against the release metadata, and saves the installer without opening it or replacing an existing file. The digest checks that the bytes match the release. Check the publisher signature separately.
 
-To remove it: **Settings › Apps › Installed apps › Bookbag Chat › Uninstall**.
-
-You need a Bookbag account and an organization to chat in. Ask whoever invited you for an invite.
-
-## Good to know
-
-- The app is a window onto [chat.bookbag.ai](https://chat.bookbag.ai); your messages live there, not in the app.
-- Updates are not automatic yet. Download a new version here when one is announced.
-- The Windows version is new: tell us if something looks wrong.
-- Check a download against `SHA256SUMS.txt` on the release: on a Mac `shasum -a 256 <file>`, on Windows `certutil -hashfile <file> SHA256`.
+Run `npx @tailor/bookbag-chat --url` to print the URL. Use the website to pick another architecture, for example when running Intel Node under Rosetta. Package consumers can also import `latestInstaller` and `downloadInstaller` from `@tailor/bookbag-chat`. The Chat artwork is included as `chat.svg` and `icon.png`.
